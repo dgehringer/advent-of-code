@@ -1,11 +1,10 @@
 #pragma once
 
-#include <algorithm>
 #include <charconv>
 #include <cstddef>
 #include <cstdint>
+#include <ctre.hpp>
 #include <fstream>
-#include <functional>
 #include <iterator>
 #include <map>
 #include <ranges>
@@ -13,10 +12,20 @@
 #include <string>
 #include <string_view>
 #include <type_traits>
-#include <utility>
 #include <vector>
 
 namespace aoc {
+
+template <ctll::fixed_string Pattern>
+std::vector<std::string_view> split(std::string_view input) {
+  std::vector<std::string_view> parts;
+
+  for (auto match : ctre::split<Pattern>(input)) {
+    parts.push_back(match.to_view());
+  }
+
+  return parts;
+}
 
 template <std::ranges::forward_range R>
   requires std::convertible_to<std::ranges::range_reference_t<R>,
